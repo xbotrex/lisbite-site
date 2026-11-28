@@ -1,4 +1,4 @@
-/* LISBITE v0.3.2.1 | shared style for every page */
+/* LISBITE v0.3.2.2 | shared style for every page */
 :root {
   --green: #20ad48;
   --wood: #b97c5b;
@@ -8,26 +8,51 @@
   color: var(--ink);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #17262b; }
-/* Each photo is already rotated clockwise. One continuous photo fills the page. */
+body { margin: 0; background: #0b0b0b; }
+/* Each page uses the same background photo twice: left half shows one crop and right half shows the opposite crop.
+   This keeps more of the original panorama visible while still giving the 'top on one side / bottom on the other side' effect. */
 .home { --photo: url('assets/backgrounds/home.jpg'); }
 .games { --photo: url('assets/backgrounds/games.jpg'); }
 .projects { --photo: url('assets/backgrounds/projects.jpg'); }
 .logs { --photo: url('assets/backgrounds/logs.jpg'); }
 .contact { --photo: url('assets/backgrounds/contact.jpg'); }
-/* The background is shared across the entire page, not duplicated at the edges. */
 .page {
   position: relative;
   min-height: 100vh;
+  isolation: isolate;
+  overflow-x: clip;
+  background: #0b0b0b;
+}
+.page::before,
+.page::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
   background-image: var(--photo);
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center;
+  z-index: -2;
+}
+.page::before {
+  left: 0;
+  background-position: left center;
+}
+.page::after {
+  right: 0;
+  background-position: right center;
+}
+.page > * {
+  position: relative;
+  z-index: 1;
 }
 .board {
-  width: min(var(--board-width), 82%); min-height: 100vh;
-  margin: 0 auto; padding: 28px clamp(16px, 4vw, 55px) 70px;
-  background: rgba(32, 173, 72, 0.90); /* Green overlay on the single photo. */
+  width: min(var(--board-width), 82%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 4vw, 55px) 70px;
+  background: rgba(32, 173, 72, 0.90);
 }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 10px 4px 28px; }
 nav a { color: var(--ink); font-weight: bold; font-size: 16px; text-decoration: none; padding: 7px 2px; }
@@ -59,7 +84,7 @@ small { font-size: 14px; }
 .contact-message small { font-size: 15px; }
 footer { padding: 12px 4px; font-size: 14px; }
 @media (max-width: 700px) {
-  .board { width: 90%; padding: 15px 12px 45px; }
+  .board { width: 88%; padding: 15px 12px 45px; }
   nav { gap: 4px 14px; padding: 4px 2px 18px; }
   nav a { font-size: 15px; }
   .hero { grid-template-columns: 1fr; min-height: 240px; gap: 12px; }
