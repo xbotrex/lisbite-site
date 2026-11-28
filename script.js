@@ -1,1 +1,1 @@
-// Intentionally minimal for now.
+// No JavaScript is needed for the current website.
