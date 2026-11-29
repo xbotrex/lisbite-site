@@ -1,4 +1,4 @@
-/* LISBITE v0.3.2.2 | shared style for every page */
+/* LISBITE v0.3.2.3 | shared style for every page */
 :root {
   --green: #20ad48;
   --wood: #b97c5b;
@@ -9,50 +9,44 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #0b0b0b; }
-/* Each page uses the same background photo twice: left half shows one crop and right half shows the opposite crop.
-   This keeps more of the original panorama visible while still giving the 'top on one side / bottom on the other side' effect. */
-.home { --photo: url('assets/backgrounds/home.jpg'); }
-.games { --photo: url('assets/backgrounds/games.jpg'); }
-.projects { --photo: url('assets/backgrounds/projects.jpg'); }
-.logs { --photo: url('assets/backgrounds/logs.jpg'); }
-.contact { --photo: url('assets/backgrounds/contact.jpg'); }
+/* Lossless rotated copies of the original photos. */
+.home { --photo: url("assets/backgrounds/home.png"); }
+.games { --photo: url("assets/backgrounds/games.png"); }
+.projects { --photo: url("assets/backgrounds/projects.png"); }
+.logs { --photo: url("assets/backgrounds/logs.png"); }
+.contact { --photo: url("assets/backgrounds/contact.png"); }
+
 .page {
+  /* Both gutters use the exact width left over by the central board. */
+  --board-size: min(var(--board-width), 82%);
   position: relative;
   min-height: 100vh;
   isolation: isolate;
-  overflow-x: clip;
   background: #0b0b0b;
 }
 .page::before,
 .page::after {
   content: '';
-  position: fixed;
+  position: absolute;
   top: 0;
   bottom: 0;
-  width: 50vw;
+  width: calc((100% - var(--board-size)) / 2);
   background-image: var(--photo);
-  background-repeat: no-repeat;
-  background-size: cover;
-  z-index: -2;
+  /* Preserve proportions. Crop just 20% of the rotated image's width.
+     Repeat vertically only if the page is longer than the image. */
+  background-size: max(125%, 110px) auto;
+  background-repeat: repeat-y;
+  pointer-events: none;
+  z-index: -1;
 }
-.page::before {
-  left: 0;
-  background-position: left center;
-}
-.page::after {
-  right: 0;
-  background-position: right center;
-}
-.page > * {
-  position: relative;
-  z-index: 1;
-}
+.page::before { left: 0; background-position: left top; }
+.page::after { right: 0; background-position: right top; }
 .board {
-  width: min(var(--board-width), 82%);
+  width: var(--board-size);
   min-height: 100vh;
   margin: 0 auto;
   padding: 28px clamp(16px, 4vw, 55px) 70px;
-  background: rgba(32, 173, 72, 0.90);
+  background: var(--green);
 }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 10px 4px 28px; }
 nav a { color: var(--ink); font-weight: bold; font-size: 16px; text-decoration: none; padding: 7px 2px; }
@@ -84,7 +78,8 @@ small { font-size: 14px; }
 .contact-message small { font-size: 15px; }
 footer { padding: 12px 4px; font-size: 14px; }
 @media (max-width: 700px) {
-  .board { width: 88%; padding: 15px 12px 45px; }
+  .page { --board-size: 88%; }
+  .board { padding: 15px 12px 45px; }
   nav { gap: 4px 14px; padding: 4px 2px 18px; }
   nav a { font-size: 15px; }
   .hero { grid-template-columns: 1fr; min-height: 240px; gap: 12px; }
